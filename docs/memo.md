@@ -1,3 +1,7 @@
+# 概要
+
+このnvimを使っていく上でのメモ
+
 # 環境周り
 
 ## 動作環境
@@ -99,7 +103,15 @@ set diffopt+=iwhiteeol
 
 # git
 
-## 2点間の差分を取る
+## diff
+
+### 特定コミットの変更内容を見る
+
+```
+git diff A^!
+```
+
+### 2点間の差分を取る
 
 ```
 git diff A<結合記号>B
@@ -110,11 +122,11 @@ git diff A<結合記号>B
 - A,Bはcommit
 →ブランチ名を書くと、そのブランチのHEADと解釈される
 
-### `git diff A..B`: 二点間の範囲  
+#### `git diff A..B`: 二点間の範囲  
 
 A から B に至るまでに B 側で追加された変更を全て比較。
 
-### `git diff A...B`: マージベース比較  
+#### `git diff A...B`: マージベース比較  
 
 A と B の共通祖先（merge-base）から見た、B側で追加された変更を比較。  
 例えば、masterからfeatureを切ったとして、
@@ -126,7 +138,7 @@ git diff master...feature
 とすると、
 masterで何か変更があっても無視される。
 
-## 特定ファイルのブランチ間差分を取る
+### 特定ファイルのブランチ間差分を取る
 
 ```sh
 git diff branchA branchB -- path/to/file
@@ -156,7 +168,9 @@ git reset --hard <commit-hash>
 git restore --source=<commit-hash> -- <file-path>
 ```
 
-# jdt.ls(このvimを使う上でのメモというより、一般知識としてのメモ)
+# jdt.ls
+
+このvimを使う上でのメモというより、一般知識としてのメモ
 
 - jdt.lsは、javaのlsp
 - eclipse内の支援ツール`eclipse jdt`を切り出してlsp化したもの
