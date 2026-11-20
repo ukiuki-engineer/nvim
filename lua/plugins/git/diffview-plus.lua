@@ -45,6 +45,23 @@ function M.diffview_setup()
       date_format = "iso", -- 常に年月日・時刻・タイムゾーンを表示する
     },
     keymaps = {
+      file_history_panel = {
+        { "n", "y",
+          function()
+            -- カーソル位置のコミット取得にはDiffviewの内部APIを参照する
+            local view = require("diffview.lib").get_current_view()
+            local item = view and view.panel and view.panel:get_item_at_cursor()
+            local hash = item and item.commit and item.commit.hash
+            if not hash then
+              return
+            end
+            local short_hash = hash:sub(1, 8)
+            vim.fn.setreg(vim.v.register, short_hash, "v")
+            vim.notify("Copied '" .. short_hash .. "'.")
+          end,
+          { desc = "Copy abbreviated commit hash" }
+        },
+      },
       file_panel = {
         -- NOTE: 矢印キーを先頭大文字表記にすると挙動が不安定になる？？
         -- commit
