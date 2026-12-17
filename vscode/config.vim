@@ -47,9 +47,14 @@ nnoremap <silent> <Esc><Esc> :nohlsearch<CR><Esc>
 " NOTE:
 " https://code.visualstudio.com/docs/getstarted/keybindings
 
-" gitの差分へジャンプ
-nnoremap ]c :call VSCodeNotify('workbench.action.editor.nextChange')<CR>
-nnoremap [c :call VSCodeNotify('workbench.action.editor.previousChange')<CR>
+" git/svnの差分へジャンプ
+function! JumpChange(direction)
+    let is_diff = v:lua.require('vscode').eval('return vscode.window.tabGroups.activeTabGroup.activeTab?.input instanceof vscode.TabInputTextDiff')
+    let editor = is_diff ? 'compareEditor' : 'editor'
+    call VSCodeNotify('workbench.action.' . editor . '.' . a:direction . 'Change')
+endfunction
+nnoremap ]c :call JumpChange('next')<CR>
+nnoremap [c :call JumpChange('previous')<CR>
 " 選択範囲をstage
 nnoremap <leader>hs :call VSCodeNotify('git.stageSelectedRanges')<CR>
 " 選択範囲をunstage
