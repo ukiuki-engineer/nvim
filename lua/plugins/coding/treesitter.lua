@@ -57,6 +57,7 @@ function M.lua_source()
       "php",
       "php_only",
       "phpdoc",
+      "python",
       "ruby",
       "scss",
       "sql",

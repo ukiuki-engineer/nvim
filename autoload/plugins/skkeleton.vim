@@ -38,6 +38,7 @@ function! plugins#skkeleton#init() abort
     \ ]
   \ })
   call skkeleton#register_keymap('input', '<space>', 'henkanFirst')
+  call skkeleton#register_keymap('input', ';', 'henkanPoint')
   call skkeleton#register_kanatable('rom', {
     \ "xn"       : ['ん', ''],
     \ "&"        : ['＆', ''],
