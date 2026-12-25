@@ -37,8 +37,10 @@ function! plugins#skkeleton#init() abort
       \ [s:skk_dir .. "/dict/SKK-JISYO.L.unannotated", "euc-jp"],
     \ ]
   \ })
+  call add(g:skkeleton#mapped_keys, '<S-Space>')
   call skkeleton#register_keymap('input', '<space>', 'henkanFirst')
   call skkeleton#register_keymap('input', ';', 'henkanPoint')
+  call skkeleton#register_keymap('henkan', '<S-Space>', 'henkanBackward')
   call skkeleton#register_kanatable('rom', {
     \ "xn"       : ['ん', ''],
     \ "&"        : ['＆', ''],
